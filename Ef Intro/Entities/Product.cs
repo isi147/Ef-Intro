@@ -1,0 +1,14 @@
+﻿namespace Ef_Intro.Entities;
+
+public class Product
+{
+    //Primary Key
+    public int Id { get; set; }
+    public string Name { get; set; }
+    public decimal Price { get; set; }
+
+    //Foreign Key
+    public int CategoryId { get; set; }
+    //Navigation Property
+    public Category Category { get; set; }
+}
