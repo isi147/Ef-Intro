@@ -1,5 +1,6 @@
 ﻿using Ef_Intro.Context;
 using Ef_Intro.Entities;
+using Microsoft.EntityFrameworkCore;
 
 EShopDbContext context = new EShopDbContext();
 //Category category1 = new Category() { Name = "Computer" };
@@ -67,5 +68,93 @@ EShopDbContext context = new EShopDbContext();
 //}
 
 
+//Select etmenin sintaksis cehetden 2 yolu var 
+
+//Method sintaksis
+//var categories = context.Categories.ToList();
+//foreach (var category in categories)
+//{
+//    Console.WriteLine($"Id: {category.Id} Name: {category.Name}");
+//}
+
+//Query sintaksis
 
 
+//var datas = await (from c in context.Categories
+//                   select new
+//                   {
+//                       c.Id,
+//                       c.Name
+//                   }).ToListAsync();
+//foreach (var data in datas)
+//{
+//    Console.WriteLine($"Id: {data.Id} Name: {data.Name}");
+//}
+
+
+//IEnumerable ve IQueryable arasindaki ferq nedir?
+//IEnumerable - In memory collections uzerinde isleyir. LINQ to Objects deyilir buna. Data bazasindan datani cektikden sonra isleyir.
+//IQueryable - Data bazasina sorgu atir ve data bazasindan lazim olan datani ceker. LINQ to SQL, LINQ to EF kimi texnologiyalarla isleyir.
+//Console.WriteLine("hello");
+
+//var categories = context.Categories.ToList(); //IEnumerable  butun categoriler gelib
+
+//foreach (var category in categories)
+//{
+//    if (category.Name.StartsWith("C"))
+//    {
+//        Console.WriteLine($"Id: {category.Id} Name: {category.Name}");
+//    }
+//}
+//Console.WriteLine("hello");
+
+
+//Console.WriteLine("Hello World");
+
+//IQueryable<Category> queryable = context.Categories; //IQueryable henuz sorgu atilmiyib
+
+//var filteredCategories = queryable.Where(c => c.Name.StartsWith("C")); //henuz sorgu atilmiyib
+
+
+//var finalCategories = filteredCategories.ToList(); //sorgu atilir ve data bazasindan datalar gelir
+//Console.WriteLine("Hello World");
+
+//var categories = context.Categories
+//                        .Select(x => new
+//                        {
+//                            x.Id,
+//                            x.Name
+//                        })
+//                        .ToList();
+
+
+
+//var categories = context.Categories
+//                        .Select(x => new
+//                        {
+//                            x.Id,
+//                            x.Name
+//                        })
+//                        .OrderByDescending(x => x.Name)
+//                        .ToList();
+//foreach (var category in categories)
+//{
+//    Console.WriteLine($"Id: {category.Id} Name: {category.Name}");
+//}
+User user = new User()
+{
+    Username = "john_doe",
+    Email = "password123"
+};
+var products = context.Products.Where(x => x.Id > 2).ToList();
+
+
+Order order1 = new Order()
+{
+    OrderDate = DateTime.Now,
+    Products = products,
+    TotalAmount = products.Sum(p => p.Price),
+    User = user
+};
+context.Orders.Add(order1);
+context.SaveChanges();

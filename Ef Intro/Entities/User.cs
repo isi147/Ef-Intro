@@ -6,4 +6,9 @@ public class User
     public string Username { get; set; }
     public string Email { get; set; }
 
+    //Navigation Property
+    public UserDetails UserDetails { get; set; }
+    public List<Order> Orders { get; set; }
+
+
 }
